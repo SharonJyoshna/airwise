@@ -1,0 +1,64 @@
+:root{--ink:#0e2233;--bg:#eef3ef;--mute:#3f5560;--line:#c9d8d3;--chip:#9fb3b8}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,.aqi,.score,.item-title{font-family:"Space Grotesk",system-ui,sans-serif}
+.page{max-width:1200px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h1{margin:0;font-size:44px}
+.top p,.sub{margin:0;color:var(--mute)}
+h2{margin:0 0 6px;font-size:28px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:10}
+
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.card{background:#fff;border-radius:24px;padding:28px}
+.form{flex:1 1 340px;display:flex;flex-direction:column;gap:20px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+legend{font:700 20px "Space Grotesk",sans-serif;padding:0;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input[type=text]{font:inherit;padding:12px 16px;border:2px solid var(--chip);border-radius:12px;min-height:48px}
+
+.chip{position:relative;display:inline-block}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span,.qbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--chip);
+  border-radius:999px;background:#fff;color:var(--ink);font:600 15px Inter,sans-serif}
+.qbtn{cursor:pointer}
+.qbtn:hover,.chip:hover span{border-color:var(--ink)}
+.chip input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:focus-visible + span,.qbtn:focus-visible,.go:focus-visible,.item:focus-visible,#result:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{font:700 17px Inter,sans-serif;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:#fff;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+#status{margin:0;min-height:1.5em;color:var(--mute)}
+
+.panel{flex:2 1 520px;border-radius:24px;padding:32px;background:#d9e3e0;color:var(--ink);transition:background .3s}
+.panel[data-band="Good"]{background:#2fa866;color:#04210f}
+.panel[data-band="Moderate"]{background:#ffd43b;color:#241c00}
+.panel[data-band="Unhealthy for sensitive groups"]{background:#ff9a3c;color:#2a1300}
+.panel[data-band="Unhealthy"]{background:#c62828;color:#fff}
+.panel[data-band="Very unhealthy"]{background:#7b3fa0;color:#fff}
+.panel[data-band="Hazardous"]{background:#5a0f1f;color:#fff}
+.panel-row{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.place{font-size:18px;font-weight:600}
+.aqi{font-size:clamp(72px,12vw,120px);line-height:1;font-weight:700}
+.band{font-size:22px;font-weight:600}
+.score-box{flex:1 1 220px;min-width:220px}
+.label{font-weight:600;margin-bottom:8px}
+.score{font-size:56px;font-weight:700;line-height:1}
+.bar{height:16px;border-radius:8px;background:rgba(255,255,255,.45);margin-top:12px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:8px;background:currentColor;transition:width .4s}
+.score-msg{margin-top:10px;font-size:15px}
+.summary{margin:18px 0 0;font-size:18px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:18px}
+.item{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;
+  background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;cursor:pointer}
+.item:hover{border-color:var(--ink)}
+.item[aria-pressed="true"]{background:#e6f4ec;border-color:#2fa866}
+.box{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid var(--ink);background:#fff;position:relative}
+.item[aria-pressed="true"] .box{background:#1c7c4a;border-color:#1c7c4a}
+.item[aria-pressed="true"] .box::after{content:"";position:absolute;left:9px;top:3px;width:7px;height:14px;
+  border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.item-title{display:block;font-weight:700;font-size:18px}
+.item-effect{display:block;margin-top:4px;color:var(--mute);font-size:15px;line-height:1.45}
+.tag{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.tag-health{background:#ffe3c2}.tag-indoor{background:#d9ecff}.tag-green{background:#d5f2e0}
