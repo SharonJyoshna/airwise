@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personalised smog and air-quality plans for your family, powered by live AQI data and Gemini.">
 <title>AirWise: breathe easier at home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,14 +11,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#result">Skip to results</a>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="padding:1rem">AirWise needs JavaScript to build your plan.</p></noscript>
 <div class="page">
   <header class="top">
     <h1>AirWise</h1>
     <p>Enter a city, tell us who is at home, then tick off actions to see your exposure fall.</p>
   </header>
 
-  <div class="hero">
+  <main id="main" class="hero" tabindex="-1">
     <form id="f" class="card form" aria-describedby="status">
       <fieldset>
         <legend>City</legend>
@@ -92,13 +94,14 @@
       </div>
       <p id="summary" class="summary"></p>
     </section>
-  </div>
+  </main>
 
-  <section id="plan" hidden>
-    <h2>Today's plan for your household</h2>
+  <section id="plan" aria-labelledby="plan-title" hidden>
+    <h2 id="plan-title">Today's plan for your household</h2>
     <p class="sub">Tap an action when you do it. Each one shows what it does for your lungs or the air.</p>
     <div id="actions" class="grid"></div>
   </section>
+  <footer class="foot">Air data from Open-Meteo. Advice is general guidance, not medical advice.</footer>
 </div>
 <script type="module" src="js/main.js"></script>
 </body>

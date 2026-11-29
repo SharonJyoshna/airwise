@@ -31,6 +31,8 @@ static/
   js/score.js            exposure-score maths
   js/render.js           DOM rendering (textContent only)
   js/main.js             wiring
+tests/js/                Node tests for score.js and actions.js
+.github/workflows/ci.yml lint + tests on every push
 tests/                   one test module per backend module + conftest fixtures
 wsgi.py                  entry point (gunicorn wsgi:app)
 ```
@@ -38,7 +40,9 @@ wsgi.py                  entry point (gunicorn wsgi:app)
 ## Quality practices
 - **Security:** allow-list validation, length limits, no `innerHTML`, strict CSP, rate limiting, secrets via env, non-root container.
 - **Efficiency:** 15-minute AQI cache, request timeouts, stateless workers, model fallback chain.
-- **Testing:** unit tests per module with fakes (no network); `pytest --cov=app`.
+- **Testing:** 56 Python tests (98% coverage, enforced at 95%) and JavaScript tests for the score and action logic; external services are replaced with fakes, so no network is needed.
+- **Code quality:** type hints throughout (`app/types.py`), ruff lint config, narrow exception handling (programming errors are never swallowed), GitHub Actions CI runs ruff, formatting, mypy and tests on every push. See `docs/API.md` for the API.
+- **Proxy-aware rate limiting** (ProxyFix) so each real client gets its own limit behind Render; request size limit; HSTS, CSP, Permissions-Policy and no-store on API responses.
 - **Accessibility:** semantic HTML, labelled controls, live regions, skip link, visible focus, AA contrast, buttons with `aria-pressed`.
 
 ## Run locally
@@ -48,6 +52,8 @@ pip install -r requirements-dev.txt
 cp .env.example .env                              # then put your GEMINI_API_KEY in .env
 python wsgi.py                                    # http://localhost:8080
 pytest --cov=app
+ruff check . && ruff format --check . && mypy
+npm test                                          # JavaScript tests (Node 20+)
 ```
 
 ## Deploy

@@ -12,9 +12,18 @@ class FakePlanner:
     def create(self, profile):
         if self.error:
             raise self.error
-        return {"place": "Delhi, India", "aqi": 250, "pm25": 120, "band": "Very unhealthy",
-                "summary": "ok", "daily_routine": [], "indoor_hacks": [],
-                "sustainable_alternatives": [], "impact": [], "source": "rules"}
+        return {
+            "place": "Delhi, India",
+            "aqi": 250,
+            "pm25": 120,
+            "band": "Very unhealthy",
+            "summary": "ok",
+            "daily_routine": [],
+            "indoor_hacks": [],
+            "sustainable_alternatives": [],
+            "impact": [],
+            "source": "rules",
+        }
 
 
 @pytest.fixture
@@ -32,4 +41,5 @@ def make_client():
     def _make(planner=None, **config_overrides):
         config = Config(**config_overrides)
         return create_app(config, planner=planner or FakePlanner()).test_client()
+
     return _make

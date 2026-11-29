@@ -30,3 +30,7 @@ def test_rate_limit_returns_429(make_client):
     client = make_client(rate_limit=2)
     codes = [client.post("/api/advice", json={"city": "Delhi"}).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
+
+
+def test_non_json_body_returns_400(make_client):
+    assert make_client().post("/api/advice", data="not json").status_code == 400
