@@ -1,4 +1,5 @@
 """Production entry point: gunicorn wsgi:app"""
+
 from dotenv import load_dotenv
 
 load_dotenv()  # reads .env for local development; no-op if the file is absent

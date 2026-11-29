@@ -1,5 +1,8 @@
 """Input validation and normalisation for the advice request."""
-from dataclasses import dataclass, asdict
+
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass
+from typing import Any
 
 from app.constants import COMMUTES, COOKING_FUELS, HOME_TYPES, VULNERABLE_GROUPS
 from app.exceptions import ValidationError
@@ -10,25 +13,27 @@ MIN_CITY_LENGTH = 2
 
 @dataclass(frozen=True)
 class Profile:
+    """A validated description of the household."""
+
     city: str
     home: str
     fuel: str
     commute: str
-    groups: tuple
+    groups: tuple[str, ...]
 
-    def to_dict(self):
+    def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["groups"] = list(self.groups)
         return data
 
 
-def _choice(value, allowed, default):
-    """Return value if allowed, otherwise the default."""
-    value = str(value or "").strip().lower()
-    return value if value in allowed else default
+def _choice(value: object, allowed: Iterable[str], default: str) -> str:
+    """Return the value if it is allowed, otherwise the default."""
+    text = str(value or "").strip().lower()
+    return text if text in allowed else default
 
 
-def parse_profile(payload):
+def parse_profile(payload: object) -> Profile:
     """Validate a raw JSON payload and return a clean Profile."""
     if not isinstance(payload, dict):
         raise ValidationError("Send a JSON object.")

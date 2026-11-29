@@ -1,4 +1,5 @@
 """Allowed values for user input and AQI band thresholds."""
+
 HOME_TYPES = ("apartment", "house")
 COOKING_FUELS = ("lpg", "induction", "electric", "firewood")
 COMMUTES = ("bus", "metro", "car", "bike", "walk", "work-from-home")
